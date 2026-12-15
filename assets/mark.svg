@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54">
+  <title>Siddu Thangallapally</title>
+  <rect width="54" height="54" rx="10" fill="#faf9f6"/>
+  <g transform="translate(8 8) skewX(-11)">
+    <path fill="#171715" d="M46 3H10Q0 3 0 12.5T10 22H15Q18 22 18 25T15 28H0V35H15Q26 35 26 25T15 15H10Q8 15 8 12.5T10 10H29V35H37V10H46Z"/>
+    <path fill="#ff5527" d="M40 28h7v7h-7z"/>
+  </g>
+</svg>
