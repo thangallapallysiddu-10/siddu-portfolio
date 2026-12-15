@@ -31,15 +31,15 @@ matchMedia("(max-width: 760px)").addEventListener("change", () => setMenu(false)
 function watchSections() {
   const sections = links.map(link => document.querySelector(link.hash));
   const contact = header.querySelector(".talk");
+  const footerEnd = document.querySelector(".contact-bottom");
   const active = new Set();
-  let atEnd = false;
-  let observer;
-  function update(entries) {
+  const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) active.add(entry.target);
       else active.delete(entry.target);
     }
-    const current = sections.findLastIndex(section => active.has(section));
+    const atEnd = active.has(footerEnd);
+    const current = sections.findIndex(section => active.has(section));
     if (!atEnd && current < 0) return;
     links.forEach((link, i) => {
       if (!atEnd && i === current) link.setAttribute("aria-current", "location");
@@ -47,22 +47,9 @@ function watchSections() {
     });
     if (atEnd) contact.setAttribute("aria-current", "location");
     else contact.removeAttribute("aria-current");
-  }
-  function observeTopOfPage(height) {
-    observer?.disconnect();
-    active.clear();
-    const bottom = Math.max(0, height - Math.max(145, Math.round(height * .32)));
-    observer = new IntersectionObserver(update, {rootMargin: "-72px 0px -" + bottom + "px 0px"});
-    sections.forEach(section => observer.observe(section));
-  }
-  window.addEventListener("resize", () => observeTopOfPage(window.innerHeight));
-  const footerObserver = new IntersectionObserver(([entry]) => {
-    // Reuse the browser's viewport measurement to avoid a synchronous layout.
-    if (!observer) observeTopOfPage(entry.rootBounds?.height ?? window.innerHeight);
-    atEnd = entry.isIntersecting;
-    update([]);
-  });
-  footerObserver.observe(document.querySelector(".contact-bottom"));
+  }, {rootMargin: "-110px 0px 0px"}); // Skip the sticky header and anchor padding.
+  sections.forEach(section => observer.observe(section));
+  observer.observe(footerEnd);
 }
 
 // The full write-ups are plain HTML. Enhance them with a native modal when available.
