@@ -67,7 +67,7 @@
         <p class="lead">I’m a freelance developer at <a href="#experience">EdTech</a>. I build and test apps in Dart and write APIs in Python.</p>
         <div class="actions">
           <a class="button primary" href="#projects">View my work <svg aria-hidden="true"><use href="#down"></use></svg></a>
-          <a class="button secondary" href="assets/siddu-thangallapally-resume.pdf" download>Resume <svg aria-hidden="true"><use href="#download"></use></svg></a>
+          <a class="button secondary" href="assets/siddu-thangallapally-resume.pdf?v=ba0d1320" download="Siddu-Thangallapally-Resume.pdf">Resume <svg aria-hidden="true"><use href="#download"></use></svg></a>
           <div class="socials">
             <a href="https://github.com/thangallapallysiddu-10" aria-label="Siddu on GitHub" target="_blank" rel="noopener noreferrer">
               <img src="assets/github.svg" width="23" height="23" alt="">
@@ -152,12 +152,12 @@
             <img loading="lazy" width="720" height="440" src="assets/detection.svg" alt="">
           </div>
           <h3>Insider threat detection</h3>
-          <p>A dashboard for spotting unusual patterns in employee activity and comparing machine learning models.</p>
+          <p>A Django dashboard where analysts explore past incidents and compare models that predict attack types.</p>
           <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Django</li></ul>
           <div class="details">
             <h4>From activity logs to patterns</h4>
-            <p>I used the CERT 5.2 dataset to explore how activity differs between routine use and potential insider threats. I built interactive charts to examine those differences before training classifiers.</p>
-            <p>The Django dashboard brings the charts and model results together. An analyst can compare models such as Random Forest and AdaBoost and review the activity behind a prediction.</p>
+            <p>Analysts can upload historical incident data, explore trends in interactive charts and compare classifiers including XGBoost and Random Forest.</p>
+            <p>I saved the encoders and scaler during training so the app processes new records the same way it processed the training data.</p>
             <a class="button primary" href="https://github.com/thangallapallysiddu-10/insider-threat" target="_blank" rel="noopener noreferrer">
               View on GitHub <svg aria-hidden="true"><use href="#arrow"></use></svg>
             </a>
@@ -168,12 +168,12 @@
             <img loading="lazy" width="720" height="440" src="assets/storage.svg" alt="">
           </div>
           <h3>Secure medical image storage</h3>
-          <p>A portal that controls who can open a medical scan and checks whether the file has changed since upload.</p>
+          <p>A portal that controls access to medical images and keeps a record of each upload.</p>
           <ul class="tags"><li>Python</li><li>Django</li><li>SHA-256</li></ul>
           <div class="details">
             <h4>Access and integrity</h4>
-            <p>I built separate views for patients, doctors and administrators. Each role has different permissions for uploading, sharing and viewing images.</p>
-            <p>The app calculates a hash for each upload and links it to the previous entry in a blockchain-inspired log. Recalculating the hash lets the app flag changes to a stored image.</p>
+            <p>I built separate dashboards for patients, doctors and administrators. Administrators activate patient accounts and add doctors. Each role has different permissions for uploading and viewing images.</p>
+            <p>I linked upload records using SHA-256 hashes. Each record references the previous one, so a change to an earlier entry can break the chain.</p>
             <a class="button primary" href="https://github.com/thangallapallysiddu-10/Secure-Storage-System-for-Medical-Image-Data" target="_blank" rel="noopener noreferrer">
               View on GitHub <svg aria-hidden="true"><use href="#arrow"></use></svg>
             </a>
@@ -221,10 +221,10 @@
         <article>
           <div class="role-meta">
             <h3>Kravix</h3>
-            <span>Previous</span>
+            <span><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-10">Oct 2026</time></span>
           </div>
           <p class="role-title">Backend Developer <span>Internship</span></p>
-          <p>I built and deployed REST APIs with Node.js and Express. I also tuned PostgreSQL queries to reduce the time people spent waiting for responses.</p>
+          <p>During my remote internship, I built REST APIs with Node.js and Express.js, including sign-in and access controls. I wrote PostgreSQL queries and tested the endpoints in Postman.</p>
         </article>
       </div>
     </section>
@@ -234,21 +234,26 @@
         <h2 id="about-heading">About me<span class="accent">.</span></h2>
         <p class="bio">I’m Siddu Thangallapally, a developer based in India. I studied computer science and cybersecurity in Telangana.</p>
         <p class="bio">Two questions keep coming up in my work. Who should be able to see this data? How can they tell if it’s been changed? Those questions led me to build CertifyMe and a medical image storage system.</p>
+        <p class="bio">I’m looking for a full-time backend engineering role.</p>
       </div>
       <div class="background">
         <details id="skills" open>
           <summary>Skills</summary>
           <dl class="skills-list">
             <dt>Languages</dt>
-            <dd>Dart, Python, Java, SQL, JavaScript (basic)</dd>
-            <dt>Web &amp; APIs</dt>
-            <dd>HTML, CSS, FastAPI, Flask, Django, Node.js, Express</dd>
+            <dd>Python, JavaScript, SQL, Dart, Java</dd>
+            <dt>Frontend</dt>
+            <dd>React, HTML5, CSS3</dd>
+            <dt>Backend &amp; APIs</dt>
+            <dd>Django, FastAPI, Flask, Node.js, Express.js, REST APIs, JSON</dd>
             <dt>Databases</dt>
-            <dd>PostgreSQL, MySQL, SQLite, MongoDB (basic)</dd>
-            <dt>Tools &amp; cloud</dt>
-            <dd>Git, GitHub, VS Code, Postman, Docker, AWS</dd>
+            <dd>PostgreSQL, MongoDB, SQLite, MySQL</dd>
+            <dt>Tools</dt>
+            <dd>Git, GitHub, VS Code, Postman, Docker</dd>
+            <dt>Cloud</dt>
+            <dd>AWS, Amazon CloudWatch</dd>
             <dt>Foundations</dt>
-            <dd>Data structures, networking, database management, system design, operating systems, machine learning</dd>
+            <dd>Data structures and algorithms, object-oriented programming, database management, system design, networking, operating systems, machine learning</dd>
             <dt>Teamwork</dt>
             <dd>Problem solving, debugging, adaptability, persistence and collaboration</dd>
           </dl>
@@ -259,23 +264,24 @@
             <li>
               <h3>B.Tech in Computer Science and Engineering (Cybersecurity)</h3>
               <p>Indur Institute of Engineering and Technology, Telangana</p>
-              <small>2022 – 2026 <span>CGPA 7.70 / 10</span></small>
+              <small>2022 – 2026 <span>CGPA 7.80 / 10</span></small>
             </li>
             <li>
-              <h3>Intermediate Education</h3>
-              <p>SR Prime Junior College, Telangana</p>
-              <small>2020 – 2022 <span>CGPA 7.8 / 10</span></small>
+              <h3>Intermediate (MPC), Telangana Board</h3>
+              <p>SR Prime Junior College, Karimnagar</p>
+              <small>2020 – 2022 <span>CGPA 7.93 / 10</span></small>
             </li>
             <li>
-              <h3>Secondary School Education (Class X)</h3>
-              <p>Ravindra Bharathi School, Hyderabad</p>
-              <small>2019 – 2020 <span>CGPA 9.8 / 10</span></small>
+              <h3>Secondary School Certificate (SSC)</h3>
+              <p>Ravindra Bharathi High School, Hyderabad</p>
+              <small>2019 – 2020 <span>CGPA 9.80 / 10</span></small>
             </li>
           </ul>
         </details>
         <details id="certifications">
           <summary>Certifications</summary>
           <ul class="records">
+            <li><h3>Technology Job Simulation</h3><p>Deloitte · Forage</p></li>
             <li><h3>Web Development Fundamentals</h3><p>IBM SkillsBuild · 2026</p></li>
             <li><h3>SQL (Basic)</h3><p>HackerRank · 2026</p></li>
             <li><h3>Introduction to Python</h3><p>Infosys Wingspan · 2025</p></li>
